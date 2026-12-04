@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Passync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="toast" hidden></div>
+
+  <!-- Buat vault -->
+  <section class="view" id="setup" hidden>
+    <h1>🔑 Passync</h1>
+    <p class="muted">Buat master password. Password ini <b>tidak bisa dipulihkan</b> jika lupa, karena tidak disimpan di mana pun.</p>
+    <input id="setup-pw" type="password" placeholder="Master password (min. 12 karakter)" autocomplete="new-password">
+    <div class="meter"><div id="setup-meter"></div></div>
+    <input id="setup-pw2" type="password" placeholder="Ulangi master password" autocomplete="new-password">
+    <button class="pri" id="setup-btn">Buat vault</button>
+    <p class="err" id="setup-err"></p>
+  </section>
+
+  <!-- Buka kunci -->
+  <section class="view" id="unlock" hidden>
+    <h1>🔒 Passync</h1>
+    <input id="unlock-pw" type="password" placeholder="Master password" autocomplete="current-password">
+    <button class="pri" id="unlock-btn">Buka</button>
+    <p class="err" id="unlock-err"></p>
+  </section>
+
+  <!-- Daftar -->
+  <section class="view" id="main" hidden>
+    <header>
+      <input id="search" type="search" placeholder="Cari…">
+      <button id="add" title="Tambah">＋</button>
+      <button id="open-settings" title="Pengaturan">⚙</button>
+      <button id="lock" title="Kunci">🔒</button>
+    </header>
+    <div id="list"></div>
+  </section>
+
+  <!-- Tambah / ubah -->
+  <section class="view" id="edit" hidden>
+    <h2 id="edit-title">Entri</h2>
+    <label>Nama <input id="f-name"></label>
+    <label>Situs <input id="f-url" placeholder="contoh.com"></label>
+    <label>Username <input id="f-user" autocomplete="off"></label>
+    <label>Password
+      <div class="inline">
+        <input id="f-pass" type="password" autocomplete="new-password">
+        <button id="f-show" type="button" title="Tampilkan">👁</button>
+        <button id="f-gen" type="button" title="Buat password acak">🎲</button>
+      </div>
+    </label>
+    <label>Catatan <textarea id="f-notes" rows="2"></textarea></label>
+    <div class="row">
+      <button id="f-cancel">Batal</button>
+      <button class="pri" id="f-save">Simpan</button>
+    </div>
+    <button class="danger" id="f-del" hidden>Hapus entri</button>
+    <p class="err" id="edit-err"></p>
+  </section>
+
+  <!-- Pengaturan (dibuka di tab penuh) -->
+  <section class="view" id="settings" hidden>
+    <h2>Pengaturan</h2>
+    <label>Kunci otomatis setelah tidak aktif
+      <select id="s-autolock">
+        <option value="1">1 menit</option>
+        <option value="5">5 menit</option>
+        <option value="15">15 menit</option>
+        <option value="30">30 menit</option>
+        <option value="60">60 menit</option>
+      </select>
+    </label>
+
+    <h3>Ganti master password</h3>
+    <input id="s-old" type="password" placeholder="Password lama" autocomplete="current-password">
+    <input id="s-new" type="password" placeholder="Password baru (min. 12 karakter)" autocomplete="new-password">
+    <button id="s-change">Ganti</button>
+
+    <h3>Backup</h3>
+    <p class="muted">File backup tetap terenkripsi dan butuh master password saat dipulihkan.</p>
+    <button id="s-export">Unduh backup terenkripsi</button>
+    <input id="s-file" type="file" accept=".json,application/json">
+    <input id="s-imp-pw" type="password" placeholder="Master password milik backup" autocomplete="off">
+    <button id="s-import">Pulihkan dari backup (menimpa vault ini)</button>
+
+    <h3>Zona bahaya</h3>
+    <button class="danger" id="s-wipe">Hapus seluruh vault</button>
+    <p class="err" id="settings-err"></p>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

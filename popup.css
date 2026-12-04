@@ -1,0 +1,54 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; width: 360px; min-height: 200px;
+  background: #14161b; color: #e8eaf0;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+body.tab { width: 480px; margin: 24px auto; border: 1px solid #262b35; border-radius: 12px; }
+.view { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.view[hidden] { display: none; }
+h1 { margin: 4px 0; font-size: 20px; }
+h2 { margin: 0; font-size: 16px; }
+h3 { margin: 12px 0 0; font-size: 13px; color: #9aa3b5; }
+.muted { color: #8b93a5; margin: 0; }
+.err { color: #f87171; margin: 0; min-height: 1em; }
+input, select, textarea {
+  width: 100%; padding: 8px 10px; background: #1c1f26; color: inherit;
+  border: 1px solid #2c3240; border-radius: 6px; font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #3b82f6; outline-offset: -1px; }
+label { display: flex; flex-direction: column; gap: 4px; color: #9aa3b5; }
+button {
+  padding: 8px 12px; border-radius: 6px; border: 1px solid #2c3240;
+  background: #232834; color: inherit; cursor: pointer; font: inherit;
+}
+button:hover { background: #2b3140; }
+button.pri { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+button.pri:hover { background: #2f6fd8; }
+button.danger { color: #f87171; border-color: #4a2a2e; }
+.row { display: flex; gap: 8px; }
+.row button { flex: 1; }
+.inline { display: flex; gap: 6px; }
+.inline input { flex: 1; }
+.meter { height: 4px; background: #232834; border-radius: 2px; overflow: hidden; }
+.meter div { height: 100%; width: 0; background: #ef4444; transition: width .2s, background .2s; }
+
+header { display: flex; gap: 6px; }
+header input { flex: 1; }
+header button { padding: 6px 10px; }
+#list { display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow-y: auto; }
+.empty { color: #8b93a5; text-align: center; margin: 24px 0; }
+.card { background: #1c1f26; border: 1px solid #262b35; border-radius: 8px; padding: 8px 10px; }
+.card.match { border-color: #3b82f6; }
+.card .top { display: flex; justify-content: space-between; gap: 8px; }
+.card .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card .user { color: #8b93a5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card .acts { display: flex; gap: 4px; margin-top: 6px; }
+.card .acts button { padding: 3px 8px; font-size: 12px; }
+
+#toast {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  background: #232834; border: 1px solid #3b4252; padding: 6px 12px; border-radius: 6px; z-index: 9;
+}
+#toast[hidden] { display: none; }
